@@ -7,7 +7,7 @@ Tema gelap (#0C0C0C), font Kanit, dengan karakter 3D Tot yang berganti ekspresi.
 
 ```
 kristanto-portfolio/
-  dist/          versi SIAP ONLINE (sudah di-build)
+  docs/          versi SIAP ONLINE (sudah di-build) — ini yang ditampilkan GitHub Pages
   public/media/  semua gambar (karakter Tot, ikon 3D, GIF, gambar proyek)
   src/           source code
   README.md      file ini
@@ -47,15 +47,22 @@ Di HP tidak ada kursor, jadi yang aktif scroll dan tap.
 2. Isi pengaturan build:
    - Framework preset: **Vite** (atau None)
    - Build command: `npm run build`
-   - Build output directory: `dist`
+   - Build output directory: `docs`
 3. Save and Deploy. Setiap kali ada commit baru di GitHub, web otomatis update.
 
 ### B. GitHub Pages (tanpa build)
 
-1. Buat repo terpisah, lalu upload **isi folder `dist/` saja**
-   (`index.html`, folder `assets`, folder `media`).
-2. Repo → Settings → Pages → Source: *Deploy from a branch* → branch `main`, folder `/ (root)`.
-3. Tunggu 1–2 menit, lalu web tampil di `https://USERNAME.github.io/NAMA-REPO/`.
+1. Upload **semua isi** folder `kristanto-portfolio` ke repo (termasuk folder `docs`).
+2. Repo → **Settings** → **Pages**.
+3. Bagian *Build and deployment*:
+   - Source: **Deploy from a branch**
+   - Branch: **main**, folder: **/docs** (bukan `/ (root)`!), lalu **Save**.
+4. Tunggu 1–2 menit, lalu refresh halaman Settings → Pages. Link web muncul di atas,
+   misalnya `https://USERNAME.github.io/kristanto-portfolio/`.
+
+> Kenapa harus `/docs`? File `index.html` di luar folder `docs` adalah versi untuk
+> pengembangan (butuh `npm`). Kalau GitHub Pages diarahkan ke `/ (root)`, halamannya
+> kosong/putih. Versi siap online ada di dalam `docs/`.
 
 ## Menjalankan di komputer sendiri (untuk edit)
 
@@ -64,11 +71,11 @@ Butuh **Node.js 18+**.
 ```bash
 npm install      # sekali saja
 npm run dev      # buka http://localhost:5173
-npm run build    # hasil baru masuk ke folder dist/
+npm run build    # hasil baru masuk ke folder docs/
 ```
 
-Setelah `npm run build`, folder `dist/` diperbarui. Kalau pakai cara B (GitHub Pages),
-upload ulang isi `dist/`.
+Setelah `npm run build`, folder `docs/` diperbarui. Kalau pakai cara B (GitHub Pages),
+upload ulang folder `docs/` ke repo.
 
 ## Struktur source code
 
@@ -100,11 +107,3 @@ src/
 - Ikon 3D di About, GIF marquee, dan gambar proyek masih bawaan template. Sebaiknya diganti
   dengan karyamu sendiri sebelum web dipublikasikan sebagai portofolio.
 - Teks About, Services, dan nama proyek masih bawaan template. Edit di file section-nya.
-
-## Deployment otomatis repository ini
-
-Repository: https://github.com/kristantosaputra2-jpg/portfolio-ekspresi
-
-Workflow `.github/workflows/deploy.yml` membangun source dengan `npm ci` dan `npm run build`, lalu menerbitkan `dist` ke GitHub Pages setiap push ke `main`. Aktifkan Settings → Pages → Source → GitHub Actions. Pada paket akun saat penyiapan, GitHub Pages memerlukan repository publik. Website belum aktif sampai pengaturan tersebut diselesaikan.
-
-Tombol Contact Me menggunakan kristantosaputra2@gmail.com. Tombol Live Project dan isi proyek masih bawaan template.

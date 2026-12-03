@@ -1,7 +1,3 @@
 node_modules
 *.tsbuildinfo
 .DS_Store
-dist/
-.env
-.env.*
-!.env.example
